@@ -63,7 +63,13 @@ Babylon equivalent: `@babylonjs/loaders` (GLTF/File), `@babylonjs/materials`,
 | [Quaternius](https://quaternius.com) | Low-poly characters/animals/props, animated GLB | CC0 (credit appreciated, not required) |
 | [Kenney.nl](https://kenney.nl) | Voxel/UI/audio packs, 2D sprites | CC0 |
 | [Poly Pizza](https://poly.pizza) | Low-poly GLB props | CC0 / CC-BY (check per model) |
+| [Horrd](https://horrd.com/models/small-glb/) | GLB props under 2 MB, filterable by triangle count | CC0 (linked collection) |
 | [Mixamo](https://www.mixamo.com) | Rigged characters + `.fbx` animation clips (retarget to GLB) | Free with Adobe account (see §8 Credits) |
+
+Check transfer size and visible triangles separately. For example, the folded metal
+sconce in the Horrd collection is 475,396 bytes. Load it once and reuse it six
+times in a corridor. With all six visible, budget 6 × 7,560 = 45,360 triangles
+per geometry pass. Instancing can reduce draw calls while keeping that triangle count.
 
 Pipeline after download: `gltf-transform draco` + KTX2 compress (see `asset-pipeline.md`),
 store under `public/assets/`, keep the procedural fallback primitive if the file is missing.
@@ -225,6 +231,7 @@ Validation additions (extend Phase 6 checklist):
 | Quaternius assets | Quaternius (Tom) | CC0 | Characters/props/models |
 | Kenney assets | Kenney Vleugels | CC0 | Sprites/audio/UI packs |
 | Poly Pizza models | Poly Pizza contributors | CC0 / CC-BY per model — verify each download | Props |
+| Horrd small GLB props | Horrd | CC0 | Record the model name and source URL in Credits |
 | Mixamo characters/animations | Adobe | Free with account — see [Mixamo terms](https://www.mixamo.com/) | Rigs + clips |
 
 > License notes are summaries, not legal advice. Verify the linked terms before
